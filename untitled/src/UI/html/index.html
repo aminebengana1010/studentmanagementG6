@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - SchoolMGM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+    <main class="login-card">
+        <h1>SchoolMGM</h1>
+        <p>Connectez-vous à l'application</p>
+
+        <form onsubmit="login(event)">
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="admin@school.com" required>
+
+            <label for="password">Mot de passe</label>
+            <input id="password" type="password" placeholder="admin" required>
+
+            <p id="error" class="error"></p>
+            <button type="submit">Se connecter</button>
+        </form>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

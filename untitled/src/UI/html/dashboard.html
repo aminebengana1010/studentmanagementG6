@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SchoolMGM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="checkAuth(); chargerDashboard()">
+    <div class="layout dashboard-layout">
+        <aside class="sidebar">
+            <h2>SchoolMGM</h2>
+            <a class="active" href="dashboard.html">Dashboard</a>
+            <a href="pages/classes.html">Classes</a>
+            <a href="pages/etudiants.html">Etudiants</a>
+            <a href="pages/professeurs.html">Professeurs</a>
+            <a href="pages/cours.html">Cours</a>
+            <a href="pages/seances.html">Séances</a>
+            <a href="pages/presences.html">Présences</a>
+            <a href="pages/notifications.html">Notifications</a>
+            <a href="#" onclick="logout()">Déconnexion</a>
+        </aside>
+
+        <main class="content dashboard-content">
+            <section class="dashboard-hero panel">
+                <div>
+                    <span class="dashboard-badge">Analyse temps réel</span>
+                    <h1>Tableau de bord statistique</h1>
+                    <p>Visualisez l’activité des classes, des étudiants et le suivi des présences depuis la base SQL Server.</p>
+                </div>
+                <div class="hero-ring-wrap">
+                    <div class="hero-ring" id="presenceRing">
+                        <div class="hero-ring-center">
+                            <strong id="presenceRate">0%</strong>
+                            <span>Présence</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="stats-grid">
+                <article class="stat-card stat-blue">
+                    <span>Classes</span>
+                    <strong id="statClasses">0</strong>
+                    <small>Filières actives</small>
+                </article>
+                <article class="stat-card stat-cyan">
+                    <span>Etudiants</span>
+                    <strong id="statEtudiants">0</strong>
+                    <small>Inscrits</small>
+                </article>
+                <article class="stat-card stat-purple">
+                    <span>Professeurs</span>
+                    <strong id="statProfesseurs">0</strong>
+                    <small>Encadrants</small>
+                </article>
+                <article class="stat-card stat-orange">
+                    <span>Cours</span>
+                    <strong id="statCours">0</strong>
+                    <small>Programmés</small>
+                </article>
+                <article class="stat-card stat-green">
+                    <span>Séances</span>
+                    <strong id="statSeances">0</strong>
+                    <small>Planifiées</small>
+                </article>
+                <article class="stat-card stat-red">
+                    <span>Notifications</span>
+                    <strong id="statNotifications">0</strong>
+                    <small>Envoyées</small>
+                </article>
+            </section>
+
+            <section class="dashboard-grid">
+                <article class="panel chart-card">
+                    <div class="panel-header">
+                        <h3>Répartition des présences</h3>
+                        <span class="panel-label">Statuts</span>
+                    </div>
+                    <div class="bar-chart">
+                        <div class="bar-row">
+                            <div class="bar-meta"><span>Présent</span><strong id="countPresent">0</strong></div>
+                            <div class="bar-track"><div class="bar-fill present" id="barPresent"></div></div>
+                        </div>
+                        <div class="bar-row">
+                            <div class="bar-meta"><span>Absent</span><strong id="countAbsent">0</strong></div>
+                            <div class="bar-track"><div class="bar-fill absent" id="barAbsent"></div></div>
+                        </div>
+                        <div class="bar-row">
+                            <div class="bar-meta"><span>Retard</span><strong id="countRetard">0</strong></div>
+                            <div class="bar-track"><div class="bar-fill retard" id="barRetard"></div></div>
+                        </div>
+                        <div class="bar-row">
+                            <div class="bar-meta"><span>Justifié</span><strong id="countJustifie">0</strong></div>
+                            <div class="bar-track"><div class="bar-fill justifie" id="barJustifie"></div></div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="panel chart-card">
+                    <div class="panel-header">
+                        <h3>Volume par module</h3>
+                        <span class="panel-label">Cours</span>
+                    </div>
+                    <div id="coursChart" class="mini-chart-list"></div>
+                </article>
+
+                <article class="panel chart-card wide-card">
+                    <div class="panel-header">
+                        <h3>Résumé opérationnel</h3>
+                        <span class="panel-label">Vue globale</span>
+                    </div>
+                    <div class="summary-grid">
+                        <div class="summary-box">
+                            <strong id="avgEtudiantsClasse">0</strong>
+                            <span>Étudiants / classe</span>
+                        </div>
+                        <div class="summary-box">
+                            <strong id="avgSeancesCours">0</strong>
+                            <span>Séances / cours</span>
+                        </div>
+                        <div class="summary-box">
+                            <strong id="absencesTotal">0</strong>
+                            <span>Absences totales</span>
+                        </div>
+                        <div class="summary-box">
+                            <strong id="retardsTotal">0</strong>
+                            <span>Retards</span>
+                        </div>
+                    </div>
+                </article>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

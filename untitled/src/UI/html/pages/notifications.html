@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><title>Notifications</title><link rel="stylesheet" href="../style.css"></head>
+<body onload="checkAuth(); chargerDonnees('notifications')">
+<div class="layout">
+<aside class="sidebar"><h2>SchoolMGM</h2><a href="../dashboard.html">Dashboard</a><a href="classes.html">Classes</a><a href="etudiants.html">Etudiants</a><a href="professeurs.html">Professeurs</a><a href="cours.html">Cours</a><a href="seances.html">Séances</a><a href="presences.html">Présences</a><a class="active" href="notifications.html">Notifications</a><a href="#" onclick="logout()">Déconnexion</a></aside>
+<main class="content"><h1>Gestion des notifications</h1><section class="panel"><div class="form-grid"><input name="etudiant" type="number" placeholder="ID étudiant"><textarea name="message" placeholder="Message"></textarea><button class="add-button" onclick="ajouterLigne(this)">Envoyer</button></div><table><thead><tr><th>ID</th><th>Etudiant</th><th>Message</th><th>Actions</th></tr></thead><tbody></tbody></table></section></main>
+</div><script src="../app.js"></script>
+</body>
+</html>
